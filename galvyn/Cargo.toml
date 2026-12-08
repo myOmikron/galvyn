@@ -48,7 +48,7 @@ signal-hook-tokio = { version = "~0.4", features = ["futures-v0_3"], optional = 
 # Shorthand to control features of subcrates
 schemars = { workspace = true, optional = true }
 
-tower-http = { version = "~0.6", default-features = false, features = ["trace"] }
+tower-http = { version = "~0.7", default-features = false, features = ["trace"] }
 
 [features]
 default = [
