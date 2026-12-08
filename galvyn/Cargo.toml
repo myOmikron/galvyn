@@ -134,7 +134,7 @@ rorm-url = ["rorm/url"]
 rorm-utoipa = ["rorm/utoipa"]
 
 # Implements JsonSchema for some rorm-specific types
-rorm-schemars = ["rorm/schemars"]
+rorm-schemars = ["rorm/schemars08"] # galvyn uses 0.8 and exposing the other doesn't really make sense
 
 # Implements Zeroize for some rorm-specific types
 rorm-zeroize = ["rorm/zeroize"]

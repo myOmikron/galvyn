@@ -61,8 +61,8 @@ reqwest = { version = "~0.13", default-features = false, features = ["rustls"] }
 # Database #
 # -------- #
 
-rorm = { version = "~0.12", default-features = false }
-rorm-macro-impl = { version = "~0.12" }
+rorm = { version = "~0.13", default-features = false }
+rorm-macro-impl = { version = "~0.13" }
 
 # ------------- #
 # Observability #

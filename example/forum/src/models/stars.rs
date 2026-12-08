@@ -1,14 +1,15 @@
 use galvyn::rorm::conditions::Value;
+use galvyn::rorm::db::row::RowError;
 use galvyn::rorm::db::sql::value::NullType;
 use galvyn::rorm::fields::traits::Array;
 use galvyn::rorm::fields::traits::FieldColumns;
 use galvyn::rorm::fields::traits::FieldType;
-use galvyn::rorm::fields::utils::check::shared_linter_check;
 use galvyn::rorm::fields::utils::get_annotations::forward_annotations;
 use galvyn::rorm::fields::utils::get_names::single_column_name;
 use galvyn::rorm::prelude::ForeignModel;
 use galvyn::rorm::Model;
 use galvyn::rorm::Patch;
+use galvyn::rorm::Row;
 use serde::Deserialize;
 use serde::Deserializer;
 use serde::Serialize;
@@ -88,14 +89,14 @@ impl FieldType for StarsAmount {
         self.0.as_values()
     }
 
-    type Decoder = StartsAmountDecoder;
     type GetNames = single_column_name;
     type GetAnnotations = forward_annotations<1>;
-    type Check = shared_linter_check<1>;
-}
-galvyn::rorm::new_converting_decoder!(
-    pub StartsAmountDecoder,
-    |value: i16| -> StarsAmount {
-        StarsAmount::new(value).ok_or(format!("Got invalid number of stars: {value}"))
+
+    fn decode(row: &Row, index: usize) -> Result<Self, RowError<'static>> {
+        let value = i16::decode(row, index)?;
+        StarsAmount::new(value).ok_or(RowError::Decode {
+            index: index.into(),
+            source: format!("Got invalid number of stars: {value}").into(),
+        })
     }
-);
+}
