@@ -11,7 +11,7 @@ repository = "https://github.com/gammelalf/swaggapi"
 proc-macro = true
 
 [dependencies]
-syn = { version = "~2", features = ["full"] }
+syn = { version = "~3", features = ["full"] }
 quote = "~1"
 proc-macro2 = "~1"
 rorm-macro-impl = { workspace = true }

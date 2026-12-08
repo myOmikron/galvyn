@@ -32,6 +32,7 @@ pub fn handler(
             vis,
             sig,
             block: _,
+            modifiers: _,
         },
     ) = match parse::parse(args, tokens.clone()) {
         Ok(x) => x,
