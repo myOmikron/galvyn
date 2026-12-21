@@ -2,6 +2,8 @@
 
 use std::borrow::Cow;
 use std::marker::PhantomData;
+use std::ops::Deref;
+use std::ops::DerefMut;
 use std::panic::AssertUnwindSafe;
 use std::panic::catch_unwind;
 use std::panic::resume_unwind;
@@ -76,6 +78,32 @@ where
             sensitive: value,
             config: PhantomData,
         }
+    }
+
+    /// Converts from `&Redacted<T>` to `Redacted<&T>`
+    pub const fn as_ref(&self) -> Redacted<&T, Config> {
+        Redacted::new(&self.sensitive)
+    }
+
+    /// Converts from `&mut Redacted<T>` to `Redacted<&mut T>`
+    pub const fn as_mut(&mut self) -> Redacted<&mut T, Config> {
+        Redacted::new(&mut self.sensitive)
+    }
+
+    /// Converts from `&Redacted<T>` to `Redacted<&T::Target>`
+    pub fn as_deref(&self) -> Redacted<&T::Target, Config>
+    where
+        T: Deref,
+    {
+        Redacted::new(&self.sensitive)
+    }
+
+    /// Converts from `&mut Redacted<T>` to `Redacted<&mut T::Target>`
+    pub fn as_deref_mut(&mut self) -> Redacted<&mut T::Target, Config>
+    where
+        T: DerefMut,
+    {
+        Redacted::new(&mut self.sensitive)
     }
 }
 
