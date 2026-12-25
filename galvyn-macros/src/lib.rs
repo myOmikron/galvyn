@@ -83,3 +83,15 @@ pub fn derive_rorm_db_enum(input: TokenStream) -> TokenStream {
     )
     .into()
 }
+
+#[proc_macro_derive(FieldType, attributes(rorm))]
+pub fn derive_rorm_field_type(input: TokenStream) -> TokenStream {
+    rorm_macro_impl::derive_field_type(
+        input.into(),
+        rorm_macro_impl::MacroConfig {
+            rorm_path: quote! { ::galvyn::rorm },
+            ..Default::default()
+        },
+    )
+    .into()
+}

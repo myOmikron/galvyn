@@ -20,7 +20,7 @@ members = [
 # -------------- #
 
 galvyn-core = { version = "~0.8", path = "./galvyn-core", default-features = false }
-galvyn-macros = { version = "0.7", path = "./galvyn-macros" }
+galvyn-macros = { version = ">=0.7.1", path = "./galvyn-macros" }
 
 # ----------------------- #
 # Algorithms & Data types #
